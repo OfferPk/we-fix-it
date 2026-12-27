@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UstadLink — Bharosay wala mistri, ghar par</title>
-<meta name="description" content="UstadLink: verified electrician, plumber, carpenter, AC technician aur mistri kahin bhi bulayen. Booking WhatsApp par, payment company ko, kaam ki guarantee.">
+<title>We Fix It — Bharosay wala mistri, ghar par</title>
+<meta name="description" content="We Fix It: verified electrician, plumber, carpenter, AC technician aur mistri kahin bhi bulayen. Booking WhatsApp par, payment company ko, kaam ki guarantee.">
 <meta name="theme-color" content="#0b6e4f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="logo" aria-hidden="true">🔧</span><div><strong>UstadLink</strong><small data-i18n="tagline">Bharosay wala mistri, ghar par</small></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true">🔧</span><div><strong>We Fix It</strong><small data-i18n="tagline">Bharosay wala mistri, ghar par</small></div></div>
   <div class="top-actions">
     <button id="langBtn" class="chip" type="button">اردو</button>
     <button id="themeBtn" class="chip" type="button" aria-label="Theme">🌙</button>
@@ -40,6 +40,11 @@
       </div>
     </div>
 
+    <div class="card install-card">
+      <h2 data-i18n="installTitle">Phone par app lagayen — download nahi hai</h2>
+      <p data-i18n="installText">Ye app download nahi hoti. Yehi link kholein, browser ke menu (⋮) se "Add to Home Screen" dabayen, app phone par lag jayegi. Koi harmful wali warning nahi aayegi, koi scanner nahi rukay ga.</p>
+    </div>
+
     <div class="card">
       <h2 data-i18n="findTitle">Apna ilaqa chunein</h2>
       <label><span data-i18n="city">Sheher</span>
@@ -51,7 +56,7 @@
       <label><span data-i18n="searchArea">Ilaqa search karein</span>
         <input id="areaSearch" type="search" placeholder="Shahdara, Bhara Kahu, Mandi…">
       </label>
-      <p class="hint" data-i18n="anywhereHint">UstadLink sirf ek ilaqay ke liye nahi — Shahdara, Bhara Kahu, Mandi, Islamabad, kahin bhi chalta hai. Naya ilaqa Admin se add karein.</p>
+      <p class="hint" data-i18n="anywhereHint">We Fix It sirf ek ilaqay ke liye nahi — Shahdara, Bhara Kahu, Mandi, Islamabad, kahin bhi chalta hai. Naya ilaqa Admin se add karein.</p>
     </div>
 
     <h2 class="section-title" data-i18n="categories">Categories</h2>
@@ -59,7 +64,7 @@
 
     <h2 class="section-title"><span data-i18n="workersNear">Aap ke ilaqay ke banday</span> <span id="workerCount" class="count"></span></h2>
     <div id="workerList" class="worker-list"></div>
-    <p id="noWorkers" class="empty" hidden data-i18n="noWorkers">Is ilaqay/category mein abhi banda nahi. WhatsApp par booking bhejein, hum qareebi ilaqay se banda bhejein ge.</p>
+    <p id="noWorkers" class="empty" hidden data-i18n="noWorkers">Is ilaqay mein banda jald aa raha hai. Booking phir bhi WhatsApp se ho sakti hai — hum qareebi ilaqay se banda bhejein ge.</p>
   </section>
 
   <!-- BOOKING -->
@@ -142,6 +147,13 @@
       <label class="check"><input id="wCnic" type="checkbox"> <span data-i18n="cnicChecked">CNIC check status: ho gaya (number store nahi hota)</span></label>
       <label class="check"><input id="wPolice" type="checkbox"> <span data-i18n="policeChecked">Police check status: ho gaya</span></label>
       <button id="addWorkerBtn" class="primary" type="button" data-i18n="addWorkerBtn">Banda add karein</button>
+      <div class="estimate">
+        <h3 data-i18n="sharedTitle">Shared list — banda sab customers ko nazar aayega</h3>
+        <p data-i18n="sharedText">Yahan banda add karein, phir neechay bana hua message ek tap se Muse ko WhatsApp kar dein. Muse us banday ko shared list mein daal kar live kar de ga, phir woh har customer ke phone par nazar aayega. Jab tak message na bhejein, banda sirf isi phone par "Pending" nazar aayega.</p>
+        <textarea id="workerMessage" rows="7" readonly placeholder="Banda add karne par tayyar message yahan aayega"></textarea>
+        <button id="sendWorkerBtn" class="primary" type="button">💬 <span data-i18n="sendWorker">Banday ka message WhatsApp par bhejein</span></button>
+        <button id="copyWorkerBtn" class="chip big" type="button" data-i18n="copyWorker">Message copy karein</button>
+      </div>
       <div id="adminWorkerList"></div>
     </div>
 
@@ -162,7 +174,7 @@
 </main>
 
 <footer>
-  <p>UstadLink — <span data-i18n="footer">bina server, muft chalne wali home-services app. Booking WhatsApp par, payment company ko, kaam ki guarantee.</span></p>
+  <p>We Fix It — <span data-i18n="footer">bina server, muft chalne wali home-services app. Booking WhatsApp par, payment company ko, kaam ki guarantee.</span></p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
