@@ -52,7 +52,7 @@ const I18N = {
     whenNow: "جتنی جلدی ہو سکے", whenToday: "آج", whenTomorrow: "کل",
     bookWhatsApp: "واٹس ایپ پر بکنگ بھیجیں",
     payTitle: "ادائیگی کا طریقہ — پیسہ کمپنی کو، بندے کو نہیں",
-    pay1: "بکنگ کمپنی کے واٹس ایپ نمبر پر آتی ہے۔ بندے کا ذاتی نمبر گاہک کو کبھی نہیں دیا جاتا۔",
+    pay1: "بکنگ کمپنی کے واٹس ایپ نمبر +92 315 5701942 پر آتی ہے۔ بندے کا ذاتی نمبر گاہک کو کبھی نہیں دیا جاتا۔",
     pay2: "ریٹ کام شروع ہونے سے پہلے طے ہوتا ہے۔ کام دیکھ کر ریٹ بدلے تو پہلے آپ سے پوچھا جاتا ہے۔",
     pay3: "ادائیگی ایزی پیسہ، جاز کیش یا نقد — کمپنی کو دی جاتی ہے، سیدھا بندے کو نہیں۔",
     pay4: "کام مکمل اور آپ کی تسلی کے بعد کمپنی بندے کو اس کا حصہ دیتی ہے، کمیشن کمپنی کا رہتا ہے۔",
@@ -63,12 +63,12 @@ const I18N = {
     trust2: "شناختی کارڈ اور پولیس جانچ کا صرف درجہ رکھا جاتا ہے — اصل نمبر کبھی محفوظ یا ظاہر نہیں ہوتا۔",
     trust3: "ہر کام کے بعد درجہ بندی — خراب درجہ والا بندہ فہرست سے نکل جاتا ہے۔",
     trust4: "کام کی ضمانت: ضمانت کے اندر وہی مسئلہ دوبارہ آئے تو کمپنی دوبارہ ٹھیک کروائے گی۔",
-    trust5: "شکایت کا راستہ صاف ہے: کمپنی کے واٹس ایپ پر پیغام کریں، بندہ بدلنا ہو تو بدل دیا جائے گا۔",
+    trust5: "شکایت کا راستہ صاف ہے: کمپنی کے واٹس ایپ +92 315 5701942 پر پیغام کریں، بندہ بدلنا ہو تو بدل دیا جائے گا۔",
     trust6: "بندے کا ذاتی نمبر گاہک کو نہیں ملتا اور گاہک کا نمبر بندے کو نہیں ملتا — سارا رابطہ کمپنی سے ہوتا ہے۔",
     complaint: "شکایت واٹس ایپ پر بھیجیں",
     adminTitle: "ایڈمن / سیٹ اپ (صرف اس فون پر محفوظ ہوتا ہے)",
     companyWa: "کمپنی واٹس ایپ نمبر", commission: "کمیشن فیصد", save: "محفوظ کریں",
-    adminHint: "یہ سیٹنگ صرف اس براؤزر میں محفوظ ہوتی ہے۔ کوئی سرور نہیں، کوئی لاگ ان نہیں۔",
+    adminHint: "کمپنی واٹس ایپ نمبر +92 315 5701942 مشترکہ سیٹنگ میں ہے، ہر گاہک کی بکنگ اسی نمبر پر جاتی ہے۔ کمیشن صرف اس براؤزر میں محفوظ ہوتا ہے۔",
     addWorker: "نیا بندہ شامل کریں", workerName: "بندے کا نام", visitRate: "وزٹ ریٹ (روپے)",
     verified: "تصدیق شدہ (پہچان جانچ ہو گئی)", cnicChecked: "شناختی کارڈ جانچ: ہو گئی (نمبر محفوظ نہیں ہوتا)",
     policeChecked: "پولیس جانچ: ہو گئی", addWorkerBtn: "بندہ شامل کریں",
@@ -84,9 +84,11 @@ const I18N = {
   },
 };
 
+const COMPANY_WA_DISPLAY = "+92 315 5701942";
+const COMPANY_WA = "923155701942";
 const LS_KEY = "ustadlink-v1";
 const DEFAULT_STATE = {
-  settings: { wa: "", commission: 20 },
+  settings: { wa: COMPANY_WA, commission: 20 },
   areas: SEED_AREAS.slice(),
   workers: DEMO_WORKERS.slice(),
   lang: "en", theme: "light",
@@ -137,6 +139,39 @@ async function loadSharedWorkers() {
     }
     saveState(); renderAll();
   } catch { /* offline: cached shared list hi chalegi */ }
+}
+
+/* Shared company settings: repo ki data/settings.json, Pages se live.
+   Company WhatsApp number har customer ke liye ek hi hai, sirf ek phone
+   ki local setting nahi. Offline par aakhri cached copy, warna upar wala
+   default number istemal hota hai. */
+const SHARED_SETTINGS_KEY = "we-fix-it-shared-settings-v1";
+let sharedSettings = { companyWhatsApp: COMPANY_WA, companyWhatsAppDisplay: COMPANY_WA_DISPLAY };
+try {
+  const cached = JSON.parse(localStorage.getItem(SHARED_SETTINGS_KEY) || "null");
+  if (cached && cached.companyWhatsApp) sharedSettings = cached;
+} catch { /* default number chalega */ }
+function companyWa() {
+  return String(sharedSettings.companyWhatsApp || COMPANY_WA).replace(/\D/g, "") || COMPANY_WA;
+}
+function companyWaDisplay() {
+  return sharedSettings.companyWhatsAppDisplay || COMPANY_WA_DISPLAY;
+}
+async function loadSharedSettings() {
+  try {
+    const res = await fetch("data/settings.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const num = String(data.companyWhatsApp || "").replace(/\D/g, "");
+    if (!num) return;
+    sharedSettings = {
+      companyWhatsApp: num,
+      companyWhatsAppDisplay: data.companyWhatsAppDisplay || COMPANY_WA_DISPLAY,
+    };
+    localStorage.setItem(SHARED_SETTINGS_KEY, JSON.stringify(sharedSettings));
+    state.settings.wa = num;
+    saveState(); renderAll();
+  } catch { /* offline: cached/default company number chalega */ }
 }
 
 const $ = (id) => document.getElementById(id);
@@ -237,9 +272,9 @@ function renderEstimate() {
     `<span class="hint">${state.lang === "ur" ? "اصل ریٹ کام دیکھ کر طے ہوگا۔ ادائیگی کمپنی کو ہوگی، بندے کو سیدھا نہیں۔" : "Final rate is fixed after seeing the work. Payment goes to the company, not directly to the worker."}</span>`;
   $("splitBox").innerHTML =
     `<strong>${state.lang === "ur" ? "مثال" : "Example"}:</strong> ${rs(c.visit)} ${state.lang === "ur" ? "میں سے کمپنی کمیشن" : "— company commission"} (${commission}%) ${rs(company)} · ${state.lang === "ur" ? "بندے کا حصہ" : "worker share"} ${rs(c.visit - company)}`;
-  $("waHint").textContent = state.settings.wa
-    ? (state.lang === "ur" ? "بکنگ کمپنی کے واٹس ایپ نمبر پر جائے گی۔" : "Booking goes to the company WhatsApp number.")
-    : (state.lang === "ur" ? "نوٹ: کمپنی واٹس ایپ نمبر ابھی سیٹ نہیں — ایڈمن میں اصل نمبر لکھیں، ورنہ بکنگ نہیں جائے گی۔" : "Note: company WhatsApp number is not set yet — add the real number in Admin, otherwise booking cannot be sent.");
+  $("waHint").textContent = state.lang === "ur"
+    ? `بکنگ کمپنی کے واٹس ایپ نمبر ${companyWaDisplay()} پر جائے گی۔`
+    : `Booking company ke WhatsApp number ${companyWaDisplay()} par jayegi.`;
 }
 
 function bookingMessage() {
@@ -257,8 +292,7 @@ function bookingMessage() {
 }
 
 function openWhatsApp(text) {
-  const num = String(state.settings.wa || "").replace(/\D/g, "");
-  if (!num) { toast(state.lang === "ur" ? "پہلے ایڈمن میں کمپنی واٹس ایپ نمبر لکھیں" : "Pehle Admin mein company WhatsApp number likhein"); switchTab("admin"); return; }
+  const num = companyWa();
   window.open(`https://wa.me/${num}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 }
 
@@ -294,7 +328,9 @@ function renderAll() {
   applyLang(); applyTheme(); renderAreas();
   fillCategories($("bookCategory"), false); fillCategories($("wCategory"), false);
   renderCategories(); renderWorkers(); renderRates(); renderEstimate(); renderAdminWorkers();
-  $("setWa").value = state.settings.wa; $("setCommission").value = state.settings.commission;
+  $("setWa").value = companyWaDisplay(); $("setCommission").value = state.settings.commission;
+  const contact = $("companyContact");
+  if (contact) contact.textContent = (state.lang === "ur" ? "کمپنی واٹس ایپ: " : "Company WhatsApp: ") + companyWaDisplay();
 }
 
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => switchTab(t.dataset.tab)));
@@ -313,7 +349,7 @@ $("bookCategory").addEventListener("change", renderEstimate);
 $("bookBtn").addEventListener("click", () => openWhatsApp(bookingMessage()));
 $("complaintBtn").addEventListener("click", () => openWhatsApp("Assalam-o-Alaikum, We Fix It shikayat: mera kaam / booking ka masla ye hai — "));
 $("saveSettings").addEventListener("click", () => {
-  state.settings.wa = $("setWa").value.replace(/\D/g, "");
+  state.settings.wa = companyWa();
   state.settings.commission = Math.min(90, Math.max(0, Number($("setCommission").value) || 0));
   saveState(); renderEstimate(); toast("Settings save ho gayen");
 });
@@ -380,6 +416,7 @@ $("copyWorkerBtn").addEventListener("click", async () => {
 
 renderAll();
 loadSharedWorkers();
+loadSharedSettings();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* Test hooks (node tests load pure data/logic only) */

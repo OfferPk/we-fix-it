@@ -91,7 +91,7 @@
     <div class="card">
       <h2 data-i18n="payTitle">Payment ka tareeqa — paisa company ko, banday ko nahi</h2>
       <ol class="steps">
-        <li data-i18n="pay1">Booking company ke WhatsApp number par aati hai. Banday ka personal number customer ko kabhi nahi diya jata.</li>
+        <li data-i18n="pay1">Booking company ke WhatsApp number +92 315 5701942 par aati hai. Banday ka personal number customer ko kabhi nahi diya jata.</li>
         <li data-i18n="pay2">Rate kaam shuru honay se pehle tay hota hai. Kaam dekh kar rate badlay to pehle aap se poocha jata hai.</li>
         <li data-i18n="pay3">Payment Easypaisa, JazzCash ya cash — company ko di jati hai, seedha banday ko nahi.</li>
         <li data-i18n="pay4">Kaam mukammal aur aap ki tasalli ke baad company banday ko us ka hissa deti hai, commission company ka rehta hai.</li>
@@ -119,7 +119,7 @@
         <li>🪪 <span data-i18n="trust2">CNIC aur police check ka sirf status rakha jata hai — asal CNIC number kabhi store ya display nahi hota.</span></li>
         <li>⭐ <span data-i18n="trust3">Har kaam ke baad rating — kharab rating wala banda list se nikal jata hai.</span></li>
         <li>🛡️ <span data-i18n="trust4">Kaam ki guarantee: guarantee ke andar wohi masla dobara aaye to company dobara theek karwayegi.</span></li>
-        <li>📞 <span data-i18n="trust5">Shikayat ka rasta saaf hai: company ke WhatsApp par message karein, banda badalna ho to banda badal diya jayega.</span></li>
+        <li>📞 <span data-i18n="trust5">Shikayat ka rasta saaf hai: company ke WhatsApp +92 315 5701942 par message karein, banda badalna ho to banda badal diya jayega.</span></li>
         <li>🔒 <span data-i18n="trust6">Banday ka personal number customer ko nahi milta, aur customer ka number banday ko nahi milta — saara rabta company se hota hai.</span></li>
       </ul>
       <button id="complaintBtn" class="primary" type="button">💬 <span data-i18n="complaint">Shikayat WhatsApp par bhejein</span></button>
@@ -130,10 +130,10 @@
   <section id="tab-admin" class="panel">
     <div class="card">
       <h2 data-i18n="adminTitle">Admin / Setup (sirf is phone par save hota hai)</h2>
-      <label><span data-i18n="companyWa">Company WhatsApp number</span><input id="setWa" inputmode="tel" placeholder="923001234567"></label>
+      <label><span data-i18n="companyWa">Company WhatsApp number</span><input id="setWa" inputmode="tel" value="+92 315 5701942" readonly></label>
       <label><span data-i18n="commission">Commission %</span><input id="setCommission" type="number" min="0" max="90"></label>
       <button id="saveSettings" class="primary" type="button" data-i18n="save">Save karein</button>
-      <p class="hint" data-i18n="adminHint">Ye settings sirf is browser mein save hoti hain. Koi server nahi, koi login nahi.</p>
+      <p class="hint" data-i18n="adminHint">Company WhatsApp number +92 315 5701942 shared settings mein hai, har customer ki booking isi number par jati hai. Commission sirf is browser mein save hota hai.</p>
     </div>
 
     <div class="card">
@@ -175,6 +175,7 @@
 
 <footer>
   <p>We Fix It — <span data-i18n="footer">bina server, muft chalne wali home-services app. Booking WhatsApp par, payment company ko, kaam ki guarantee.</span></p>
+  <p id="companyContact">Company WhatsApp: +92 315 5701942</p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
