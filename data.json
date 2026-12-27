@@ -1,14 +1,52 @@
 {
-  "app": "UstadLink",
+  "app": "We Fix It",
   "note": "Seed data. Demo workers are labelled Demo and are not real people. No real customer data, no CNIC numbers, no personal phone numbers.",
   "areas": [
-    {"city": "Islamabad", "area": "Shahdara"},
-    {"city": "Islamabad", "area": "Bhara Kahu"},
-    {"city": "Islamabad", "area": "Mandi"},
-    {"city": "Islamabad", "area": "Golra"},
-    {"city": "Islamabad", "area": "Tarnol"},
-    {"city": "Rawalpindi", "area": "Saddar"},
-    {"city": "Rawalpindi", "area": "Chaklala"}
+    {
+      "city": "Islamabad",
+      "area": "Shahdara"
+    },
+    {
+      "city": "Islamabad",
+      "area": "Bhara Kahu"
+    },
+    {
+      "city": "Islamabad",
+      "area": "Mandi"
+    },
+    {
+      "city": "Islamabad",
+      "area": "Golra"
+    },
+    {
+      "city": "Islamabad",
+      "area": "Tarnol"
+    },
+    {
+      "city": "Rawalpindi",
+      "area": "Saddar"
+    },
+    {
+      "city": "Rawalpindi",
+      "area": "Chaklala"
+    }
   ],
-  "categories": ["electrician","plumber","carpenter","ac","painter","mason","welder","appliance","cleaning","fiber"]
+  "categories": [
+    "electrician",
+    "plumber",
+    "carpenter",
+    "ac",
+    "painter",
+    "mason",
+    "welder",
+    "appliance",
+    "cleaning",
+    "fiber",
+    "carwash",
+    "cctv",
+    "solarups",
+    "motorpump",
+    "pest",
+    "shifting"
+  ]
 }
