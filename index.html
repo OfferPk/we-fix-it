@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UstadLink — Bharosay wala mistri, ghar par</title>
+<meta name="description" content="UstadLink: verified electrician, plumber, carpenter, AC technician aur mistri kahin bhi bulayen. Booking WhatsApp par, payment company ko, kaam ki guarantee.">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true">🔧</span><div><strong>UstadLink</strong><small data-i18n="tagline">Bharosay wala mistri, ghar par</small></div></div>
+  <div class="top-actions">
+    <button id="langBtn" class="chip" type="button">اردو</button>
+    <button id="themeBtn" class="chip" type="button" aria-label="Theme">🌙</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="home" type="button" data-i18n="tabHome">Home</button>
+  <button class="tab" data-tab="book" type="button" data-i18n="tabBook">Booking</button>
+  <button class="tab" data-tab="rates" type="button" data-i18n="tabRates">Rates</button>
+  <button class="tab" data-tab="trust" type="button" data-i18n="tabTrust">Bharosa</button>
+  <button class="tab" data-tab="admin" type="button" data-i18n="tabAdmin">Admin</button>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section id="tab-home" class="panel active">
+    <div class="hero">
+      <h1 data-i18n="heroTitle">Mistri chahiye? Bharosay wala banda, waqt par.</h1>
+      <p data-i18n="heroText">Electrician, plumber, carpenter, AC technician — verified banda aap ke ilaqay se. Booking WhatsApp par, rate pehle tay, payment company ko. Banday ka personal number aap ko kabhi nahi diya jata, taake har dafa guarantee ke saath wohi bharosa mile.</p>
+      <div class="hero-badges">
+        <span class="badge">✅ <span data-i18n="badgeVerified">Verified banda</span></span>
+        <span class="badge">🛡️ <span data-i18n="badgeGuarantee">Kaam ki guarantee</span></span>
+        <span class="badge">💵 <span data-i18n="badgeRate">Rate pehle tay</span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="findTitle">Apna ilaqa chunein</h2>
+      <label><span data-i18n="city">Sheher</span>
+        <select id="citySelect"></select>
+      </label>
+      <label><span data-i18n="area">Ilaqa / Mohalla</span>
+        <select id="areaSelect"></select>
+      </label>
+      <label><span data-i18n="searchArea">Ilaqa search karein</span>
+        <input id="areaSearch" type="search" placeholder="Shahdara, Bhara Kahu, Mandi…">
+      </label>
+      <p class="hint" data-i18n="anywhereHint">UstadLink sirf ek ilaqay ke liye nahi — Shahdara, Bhara Kahu, Mandi, Islamabad, kahin bhi chalta hai. Naya ilaqa Admin se add karein.</p>
+    </div>
+
+    <h2 class="section-title" data-i18n="categories">Categories</h2>
+    <div id="categoryGrid" class="cat-grid"></div>
+
+    <h2 class="section-title"><span data-i18n="workersNear">Aap ke ilaqay ke banday</span> <span id="workerCount" class="count"></span></h2>
+    <div id="workerList" class="worker-list"></div>
+    <p id="noWorkers" class="empty" hidden data-i18n="noWorkers">Is ilaqay/category mein abhi banda nahi. WhatsApp par booking bhejein, hum qareebi ilaqay se banda bhejein ge.</p>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="tab-book" class="panel">
+    <div class="card">
+      <h2 data-i18n="bookTitle">Booking karein</h2>
+      <label><span data-i18n="category">Category</span><select id="bookCategory"></select></label>
+      <label><span data-i18n="city">Sheher</span><select id="bookCity"></select></label>
+      <label><span data-i18n="area">Ilaqa / Mohalla</span><select id="bookArea"></select></label>
+      <label><span data-i18n="yourName">Aap ka naam</span><input id="bookName" autocomplete="name"></label>
+      <label><span data-i18n="problem">Masla likhein</span><textarea id="bookProblem" rows="3" placeholder="Kitchen sink band hai / bijli ka switch kharab hai…"></textarea></label>
+      <label><span data-i18n="when">Kab chahiye?</span>
+        <select id="bookWhen">
+          <option value="Jitni jaldi ho sake" data-i18n="whenNow">Jitni jaldi ho sake</option>
+          <option value="Aaj" data-i18n="whenToday">Aaj</option>
+          <option value="Kal" data-i18n="whenTomorrow">Kal</option>
+        </select>
+      </label>
+      <div class="estimate" id="estimateBox"></div>
+      <button id="bookBtn" class="primary" type="button">💬 <span data-i18n="bookWhatsApp">WhatsApp par booking bhejein</span></button>
+      <p class="hint" id="waHint"></p>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="payTitle">Payment ka tareeqa — paisa company ko, banday ko nahi</h2>
+      <ol class="steps">
+        <li data-i18n="pay1">Booking company ke WhatsApp number par aati hai. Banday ka personal number customer ko kabhi nahi diya jata.</li>
+        <li data-i18n="pay2">Rate kaam shuru honay se pehle tay hota hai. Kaam dekh kar rate badlay to pehle aap se poocha jata hai.</li>
+        <li data-i18n="pay3">Payment Easypaisa, JazzCash ya cash — company ko di jati hai, seedha banday ko nahi.</li>
+        <li data-i18n="pay4">Kaam mukammal aur aap ki tasalli ke baad company banday ko us ka hissa deti hai, commission company ka rehta hai.</li>
+        <li data-i18n="pay5">Kaam mein masla ho to shikayat company ko karein — guarantee ke andar dobara theek karwana company ki zimmedari hai.</li>
+      </ol>
+      <div class="split" id="splitBox"></div>
+    </div>
+  </section>
+
+  <!-- RATES -->
+  <section id="tab-rates" class="panel">
+    <div class="card">
+      <h2 data-i18n="ratesTitle">Rate list (misaal)</h2>
+      <p class="hint" data-i18n="ratesHint">Ye rates misaal ke tor par hain. Asal rate kaam dekh kar tay hoga aur kaam shuru honay se pehle aap ko bataya jayega.</p>
+      <div id="rateList"></div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section id="tab-trust" class="panel">
+    <div class="card">
+      <h2 data-i18n="trustTitle">Bharosa system</h2>
+      <ul class="checklist">
+        <li>✅ <span data-i18n="trust1">Har banda verified: pehchan aur pata check ke baad hi list mein aata hai.</span></li>
+        <li>🪪 <span data-i18n="trust2">CNIC aur police check ka sirf status rakha jata hai — asal CNIC number kabhi store ya display nahi hota.</span></li>
+        <li>⭐ <span data-i18n="trust3">Har kaam ke baad rating — kharab rating wala banda list se nikal jata hai.</span></li>
+        <li>🛡️ <span data-i18n="trust4">Kaam ki guarantee: guarantee ke andar wohi masla dobara aaye to company dobara theek karwayegi.</span></li>
+        <li>📞 <span data-i18n="trust5">Shikayat ka rasta saaf hai: company ke WhatsApp par message karein, banda badalna ho to banda badal diya jayega.</span></li>
+        <li>🔒 <span data-i18n="trust6">Banday ka personal number customer ko nahi milta, aur customer ka number banday ko nahi milta — saara rabta company se hota hai.</span></li>
+      </ul>
+      <button id="complaintBtn" class="primary" type="button">💬 <span data-i18n="complaint">Shikayat WhatsApp par bhejein</span></button>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="tab-admin" class="panel">
+    <div class="card">
+      <h2 data-i18n="adminTitle">Admin / Setup (sirf is phone par save hota hai)</h2>
+      <label><span data-i18n="companyWa">Company WhatsApp number</span><input id="setWa" inputmode="tel" placeholder="923001234567"></label>
+      <label><span data-i18n="commission">Commission %</span><input id="setCommission" type="number" min="0" max="90"></label>
+      <button id="saveSettings" class="primary" type="button" data-i18n="save">Save karein</button>
+      <p class="hint" data-i18n="adminHint">Ye settings sirf is browser mein save hoti hain. Koi server nahi, koi login nahi.</p>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="addWorker">Naya banda add karein</h2>
+      <label><span data-i18n="workerName">Banda ka naam</span><input id="wName"></label>
+      <label><span data-i18n="category">Category</span><select id="wCategory"></select></label>
+      <label><span data-i18n="city">Sheher</span><select id="wCity"></select></label>
+      <label><span data-i18n="area">Ilaqa / Mohalla</span><select id="wArea"></select></label>
+      <label><span data-i18n="visitRate">Visit rate (Rs)</span><input id="wRate" type="number" min="0"></label>
+      <label class="check"><input id="wVerified" type="checkbox"> <span data-i18n="verified">Verified (pehchan check ho gaya)</span></label>
+      <label class="check"><input id="wCnic" type="checkbox"> <span data-i18n="cnicChecked">CNIC check status: ho gaya (number store nahi hota)</span></label>
+      <label class="check"><input id="wPolice" type="checkbox"> <span data-i18n="policeChecked">Police check status: ho gaya</span></label>
+      <button id="addWorkerBtn" class="primary" type="button" data-i18n="addWorkerBtn">Banda add karein</button>
+      <div id="adminWorkerList"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="addArea">Naya sheher / ilaqa add karein</h2>
+      <label><span data-i18n="city">Sheher</span><input id="newCity" placeholder="Islamabad"></label>
+      <label><span data-i18n="area">Ilaqa / Mohalla</span><input id="newArea" placeholder="Bhara Kahu"></label>
+      <button id="addAreaBtn" class="primary" type="button" data-i18n="addAreaBtn">Ilaqa add karein</button>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="backup">Backup</h2>
+      <button id="exportBtn" class="chip big" type="button" data-i18n="export">Export JSON</button>
+      <label class="chip big file-label"><span data-i18n="import">Import JSON</span><input id="importFile" type="file" accept="application/json" hidden></label>
+      <p class="hint" data-i18n="backupHint">Export se saara data ek file mein aa jata hai. Naye phone par import kar lein.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>UstadLink — <span data-i18n="footer">bina server, muft chalne wali home-services app. Booking WhatsApp par, payment company ko, kaam ki guarantee.</span></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
