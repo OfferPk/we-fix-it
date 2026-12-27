@@ -6,7 +6,7 @@ const t = (name, ok) => { ok ? pass++ : fail++; console.log((ok ? "PASS " : "FAI
 const html = read("index.html"), js = read("app.js"), css = read("style.css");
 for (const f of ["index.html","app.js","style.css","sw.js","manifest.webmanifest","icon.svg","data.json","README.md"])
   t("file exists " + f, fs.existsSync(path.join(root, f)));
-const cats = ["electrician","plumber","carpenter","ac","painter","mason","welder","appliance","cleaning","fiber"];
+const cats = ["electrician","plumber","carpenter","ac","painter","mason","welder","appliance","cleaning","fiber","carwash","cctv","solarups","motorpump","pest","shifting"];
 for (const c of cats) t("category " + c, js.includes(`id: "${c}"`));
 for (const a of ["Shahdara","Bhara Kahu","Mandi","Islamabad"]) t("area " + a, js.includes(a));
 t("demo labelled", js.includes("demo: true") && html.includes("Demo") || js.includes('class="demo"'));
@@ -25,6 +25,17 @@ t("no external api", !/fetch\(["']https?:/.test(js));
 t("360px media", css.includes("max-width:380px"));
 const data = JSON.parse(read("data.json"));
 t("seed areas >= 7", data.areas.length >= 7);
-t("seed categories = 10", data.categories.length === 10);
+t("seed categories = 16", data.categories.length === 16);
+t("app name We Fix It", html.includes("We Fix It") && !html.includes("UstadLink"));
+const shared = JSON.parse(read("data/workers.json"));
+t("shared workers file", Array.isArray(shared.workers));
+t("shared list fetch", js.includes('fetch("data/workers.json"'));
+t("shared offline cache", js.includes("ustadlink-shared-v1") && read("sw.js").includes("data/workers.json"));
+t("local workers merge kept", js.includes("allWorkers()") && js.includes("Pending"));
+t("category counts", js.includes("categoryCount") && js.includes("cat-count"));
+t("admin whatsapp share message", js.includes("workerShareMessage") && html.includes("sendWorkerBtn"));
+t("add to home screen", html.includes("Add to Home Screen"));
+t("empty area message", html.includes("banda jald aa raha hai"));
+t("no api key token in app", !/api[_-]?key|ghp_|github_pat/i.test(js + html));
 console.log(`\n${pass} pass, ${fail} fail, ${pass + fail} total`);
 process.exit(fail ? 1 : 0);
