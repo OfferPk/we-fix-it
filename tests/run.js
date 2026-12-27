@@ -37,5 +37,10 @@ t("admin whatsapp share message", js.includes("workerShareMessage") && html.incl
 t("add to home screen", html.includes("Add to Home Screen"));
 t("empty area message", html.includes("banda jald aa raha hai"));
 t("no api key token in app", !/api[_-]?key|ghp_|github_pat/i.test(js + html));
+const settings = JSON.parse(read("data/settings.json"));
+t("shared company whatsapp", settings.companyWhatsApp === "923155701942" && settings.companyWhatsAppDisplay === "+92 315 5701942");
+t("shared settings fetch", js.includes('fetch("data/settings.json"') && read("sw.js").includes("data/settings.json"));
+t("booking uses shared number", js.includes("companyWa()") && js.includes("wa.me/${num}"));
+t("number in footer and admin", html.includes("+92 315 5701942") && html.includes("companyContact"));
 console.log(`\n${pass} pass, ${fail} fail, ${pass + fail} total`);
 process.exit(fail ? 1 : 0);
