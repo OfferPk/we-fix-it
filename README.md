@@ -20,21 +20,23 @@ Shahdara, Bhara Kahu, Mandi, Islamabad ya koi bhi sheher/ilaqa.
 - Har category card par us ilaqay ke bandon ki tadaad nazar aati hai.
 - App download nahi hoti: link kholein, browser menu se "Add to Home
   Screen" dabayen. Koi harmful warning nahi aati.
-- Booking company ke WhatsApp number par jati hai. Banday ka personal number
+- Booking aur shikayat company ke shared WhatsApp number +92 315 5701942 par
+  jati hai (`data/settings.json`, har customer ke phone par ek hi number). Banday ka personal number
   customer ko kabhi nahi diya jata.
 - Payment Easypaisa / JazzCash / cash company ko hoti hai, seedha banday ko nahi.
   Kaam mukammal honay par company banday ko us ka hissa deti hai, commission
   company ka rehta hai.
 - Bharosa: verified badge, CNIC/police check ka sirf status (asal CNIC number
   kabhi store/display nahi), rating, kaam ki guarantee, shikayat ka rasta.
-- Admin (local): naya banda, naya ilaqa, commission %, company WhatsApp number,
+- Admin: naya banda, naya ilaqa, commission % (local), company WhatsApp number
+  shared settings mein,
   export/import JSON backup.
 - Urdu + English, mobile-first, dark/light, offline (PWA service worker).
 - Demo banday saaf "Demo" label ke saath hain, asal banday nahi hain.
 
 ## Chalana
-`index.html` kholein ya GitHub Pages link use karein. Pehle Admin mein company
-ka asal WhatsApp number likhein, phir booking WhatsApp par jayegi.
+`index.html` kholein ya GitHub Pages link use karein. Booking seedha company
+ke WhatsApp +92 315 5701942 par jayegi, kuch set karne ki zaroorat nahi.
 
 ## Tests
 `node tests/run.js`
