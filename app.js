@@ -1,5 +1,5 @@
 "use strict";
-/* UstadLink — bina server home-services app. Data: seed (data.json) + localStorage. */
+/* We Fix It — bina server home-services app. Data: seed (data.json) + localStorage. */
 
 const CATEGORIES = [
   { id: "electrician", icon: "⚡", en: "Electrician", ur: "الیکٹریشن", visit: 500, jobs: [["Switch / socket repair", 500], ["Fan repair / fitting", 800], ["Ghar ki wiring check", 1500]] },
@@ -12,6 +12,12 @@ const CATEGORIES = [
   { id: "appliance", icon: "🧺", en: "Appliance Repair", ur: "مشین مرمت", visit: 600, jobs: [["Washing machine repair", 1200], ["Fridge check", 1000]] },
   { id: "cleaning", icon: "🧹", en: "Cleaning", ur: "صفائی", visit: 800, jobs: [["Ghar ki gehri safai estimate", 4000], ["Tank safai", 2500]] },
   { id: "fiber", icon: "🌐", en: "Fiber / Internet Technician", ur: "فائبر ٹیکنیشن", visit: 500, jobs: [["Router setup / password", 500], ["Fiber fault check", 800]] },
+  { id: "carwash", icon: "🚗", en: "Car Wash", ur: "کار واش", visit: 800, jobs: [["Car wash ghar par", 1000], ["Andar ki safai / vacuum", 800]] },
+  { id: "cctv", icon: "📷", en: "CCTV Camera", ur: "سی سی ٹی وی کیمرہ", visit: 1000, jobs: [["Camera fitting estimate", 3000], ["DVR / NVR setup", 2000]] },
+  { id: "solarups", icon: "☀️", en: "Solar / UPS Technician", ur: "سولر / یو پی ایس ٹیکنیشن", visit: 1000, jobs: [["UPS check / battery test", 1000], ["Solar plate safai / check", 1500]] },
+  { id: "motorpump", icon: "💧", en: "Water Motor / Pump", ur: "واٹر موٹر / پمپ", visit: 700, jobs: [["Motor repair check", 1200], ["Float switch fitting", 800]] },
+  { id: "pest", icon: "🐜", en: "Pest Control", ur: "کیڑے مار اسپرے", visit: 1500, jobs: [["Ghar mein spray estimate", 3000]] },
+  { id: "shifting", icon: "🚚", en: "House Shifting", ur: "گھر شفٹنگ", visit: 2000, jobs: [["Samaan shifting estimate", 8000]] },
 ];
 
 const SEED_AREAS = [
@@ -39,9 +45,9 @@ const I18N = {
     heroText: "الیکٹریشن، پلمبر، بڑھئی، اے سی ٹیکنیشن — تصدیق شدہ بندہ آپ کے علاقے سے۔ بکنگ واٹس ایپ پر، ریٹ پہلے طے، ادائیگی کمپنی کو۔ بندے کا ذاتی نمبر آپ کو کبھی نہیں دیا جاتا۔",
     badgeVerified: "تصدیق شدہ بندہ", badgeGuarantee: "کام کی ضمانت", badgeRate: "ریٹ پہلے طے",
     findTitle: "اپنا علاقہ چنیں", city: "شہر", area: "علاقہ / محلہ", searchArea: "علاقہ تلاش کریں",
-    anywhereHint: "استاد لنک صرف ایک علاقے کے لیے نہیں — شاہدرہ، بھارہ کہو، منڈی، اسلام آباد، کہیں بھی چلتا ہے۔ نیا علاقہ ایڈمن سے شامل کریں۔",
+    anywhereHint: "وی فکس اٹ صرف ایک علاقے کے لیے نہیں — شاہدرہ، بھارہ کہو، منڈی، اسلام آباد، کہیں بھی چلتا ہے۔ نیا علاقہ ایڈمن سے شامل کریں۔",
     categories: "زمرے", workersNear: "آپ کے علاقے کے بندے",
-    noWorkers: "اس علاقے یا زمرے میں ابھی بندہ نہیں۔ واٹس ایپ پر بکنگ بھیجیں، ہم قریبی علاقے سے بندہ بھیجیں گے۔",
+    noWorkers: "اس علاقے میں بندہ جلد آ رہا ہے۔ بکنگ پھر بھی واٹس ایپ سے ہو سکتی ہے — ہم قریبی علاقے سے بندہ بھیجیں گے۔",
     bookTitle: "بکنگ کریں", category: "زمرہ", yourName: "آپ کا نام", problem: "مسئلہ لکھیں", when: "کب چاہیے؟",
     whenNow: "جتنی جلدی ہو سکے", whenToday: "آج", whenTomorrow: "کل",
     bookWhatsApp: "واٹس ایپ پر بکنگ بھیجیں",
@@ -69,6 +75,11 @@ const I18N = {
     addArea: "نیا شہر / علاقہ شامل کریں", addAreaBtn: "علاقہ شامل کریں",
     backup: "بیک اپ", export: "برآمد JSON", import: "درآمد JSON",
     backupHint: "برآمد سے سارا ڈیٹا ایک فائل میں آ جاتا ہے۔ نئے فون پر درآمد کر لیں۔",
+    installTitle: "فون پر ایپ لگائیں — ڈاؤن لوڈ نہیں ہے",
+    installText: "یہ ایپ ڈاؤن لوڈ نہیں ہوتی۔ یہی لنک کھولیں، براؤزر کے مینو (⋮) سے ”Add to Home Screen“ دبائیں، ایپ فون پر لگ جائے گی۔ کوئی وارننگ نہیں آئے گی، کوئی اسکینر نہیں رکے گا۔",
+    sharedTitle: "مشترکہ فہرست — بندہ سب گاہکوں کو نظر آئے گا",
+    sharedText: "یہاں بندہ شامل کریں، پھر نیچے بنا ہوا پیغام ایک ٹیپ سے میوز کو واٹس ایپ کر دیں۔ میوز اس بندے کو مشترکہ فہرست میں ڈال کر لائیو کر دے گا، پھر وہ ہر گاہک کے فون پر نظر آئے گا۔ جب تک پیغام نہ بھیجیں، بندہ صرف اسی فون پر ”زیر التوا“ نظر آئے گا۔",
+    sendWorker: "بندے کا پیغام واٹس ایپ پر بھیجیں", copyWorker: "پیغام کاپی کریں",
     footer: "بغیر سرور، مفت چلنے والی گھریلو خدمات ایپ۔ بکنگ واٹس ایپ پر، ادائیگی کمپنی کو، کام کی ضمانت۔",
   },
 };
@@ -97,6 +108,36 @@ function loadState() {
 }
 let state = loadState();
 function saveState() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+
+/* Shared asal list: repo ki data/workers.json, Pages se live.
+   Jo banda wahan add ho woh har customer ko nazar aata hai.
+   Offline ke liye aakhri copy localStorage mein cache hoti hai.
+   Purani local list ke banday merge mein ghayab nahi hotay — woh
+   "Pending" reh kar nazar aatay hain jab tak shared list mein na jayen. */
+const SHARED_KEY = "ustadlink-shared-v1";
+let sharedWorkers = [];
+try { sharedWorkers = JSON.parse(localStorage.getItem(SHARED_KEY) || "[]"); if (!Array.isArray(sharedWorkers)) sharedWorkers = []; } catch { sharedWorkers = []; }
+function allWorkers() {
+  const byId = new Map();
+  for (const w of state.workers) byId.set(w.id, w);
+  for (const w of sharedWorkers) byId.set(w.id, { ...w, shared: true, demo: false });
+  return [...byId.values()];
+}
+async function loadSharedWorkers() {
+  try {
+    const res = await fetch("data/workers.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !Array.isArray(data.workers)) return;
+    sharedWorkers = data.workers.filter((w) => w && w.id && w.name && w.category);
+    localStorage.setItem(SHARED_KEY, JSON.stringify(sharedWorkers));
+    for (const w of sharedWorkers) {
+      if (w.city && w.area && !state.areas.some((a) => a.city === w.city && a.area === w.area))
+        state.areas.push({ city: w.city, area: w.area });
+    }
+    saveState(); renderAll();
+  } catch { /* offline: cached shared list hi chalegi */ }
+}
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -133,10 +174,15 @@ function renderAreas() {
   }
 }
 
+function categoryCount(catId) {
+  const city = $("citySelect").value, area = $("areaSelect").value;
+  return allWorkers().filter((w) => !w.demo && w.city === city && w.area === area &&
+    (catId === "all" || w.category === catId)).length;
+}
 function renderCategories() {
   $("categoryGrid").innerHTML =
-    `<button type="button" class="cat ${selectedCategory === "all" ? "active" : ""}" data-cat="all"><span>🧰</span>${state.lang === "ur" ? "تمام" : "All"}</button>` +
-    CATEGORIES.map((c) => `<button type="button" class="cat ${selectedCategory === c.id ? "active" : ""}" data-cat="${c.id}"><span>${c.icon}</span>${esc(catName(c))}</button>`).join("");
+    `<button type="button" class="cat ${selectedCategory === "all" ? "active" : ""}" data-cat="all"><span>🧰</span>${state.lang === "ur" ? "تمام" : "All"} <b class="cat-count">(${categoryCount("all")})</b></button>` +
+    CATEGORIES.map((c) => `<button type="button" class="cat ${selectedCategory === c.id ? "active" : ""}" data-cat="${c.id}"><span>${c.icon}</span>${esc(catName(c))} <b class="cat-count">(${categoryCount(c.id)})</b></button>`).join("");
   document.querySelectorAll(".cat").forEach((b) => b.addEventListener("click", () => {
     selectedCategory = b.dataset.cat; renderCategories(); renderWorkers();
   }));
@@ -146,7 +192,7 @@ function workerCard(w) {
   const c = catById(w.category);
   return `<article class="worker">
     <div class="worker-head"><strong>${esc(w.name)}</strong>
-      ${w.demo ? `<span class="demo">Demo</span>` : ""}
+      ${w.demo ? `<span class="demo">Demo</span>` : w.shared ? `<span class="verified">🌐 ${state.lang === "ur" ? "مشترکہ فہرست" : "Shared list"}</span>` : `<span class="demo">Pending</span>`}
       ${w.verified ? `<span class="verified">✅ ${state.lang === "ur" ? "تصدیق شدہ" : "Verified"}</span>` : ""}
     </div>
     <p>${c.icon} ${esc(catName(c))} · 📍 ${esc(w.area)}, ${esc(w.city)}</p>
@@ -158,14 +204,16 @@ function workerCard(w) {
 
 function renderWorkers() {
   const city = $("citySelect").value, area = $("areaSelect").value;
-  const list = state.workers.filter((w) =>
+  const list = allWorkers().filter((w) =>
     (selectedCategory === "all" || w.category === selectedCategory) &&
-    w.city === city && w.area === area);
-  $("workerCount").textContent = `(${list.length})`;
+    w.city === city && w.area === area)
+    .sort((a, b) => Number(a.demo || false) - Number(b.demo || false));
+  const realCount = list.filter((w) => !w.demo).length;
+  $("workerCount").textContent = `(${realCount})`;
   $("workerList").innerHTML = list.map(workerCard).join("");
-  $("noWorkers").hidden = list.length > 0;
+  $("noWorkers").hidden = realCount > 0;
   document.querySelectorAll("[data-book]").forEach((b) => b.addEventListener("click", () => {
-    const w = state.workers.find((x) => x.id === b.dataset.book);
+    const w = allWorkers().find((x) => x.id === b.dataset.book);
     if (!w) return;
     $("bookCategory").value = w.category; $("bookCity").value = w.city;
     fillSelect($("bookArea"), areasOf(w.city), w.area);
@@ -197,7 +245,7 @@ function renderEstimate() {
 function bookingMessage() {
   const c = catById($("bookCategory").value);
   return [
-    "Assalam-o-Alaikum, UstadLink booking",
+    "Assalam-o-Alaikum, We Fix It booking",
     `Category: ${c.en}`,
     `Sheher/Ilaqa: ${$("bookCity").value} — ${$("bookArea").value}`,
     `Naam: ${$("bookName").value.trim() || "-"}`,
@@ -253,17 +301,17 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
 $("langBtn").addEventListener("click", () => { state.lang = state.lang === "ur" ? "en" : "ur"; saveState(); renderAll(); });
 $("themeBtn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); });
 for (const [cityId, areaId] of [["citySelect", "areaSelect"], ["bookCity", "bookArea"], ["wCity", "wArea"]]) {
-  $(cityId).addEventListener("change", () => { fillSelect($(areaId), areasOf($(cityId).value)); renderWorkers(); });
-  $(areaId).addEventListener("change", renderWorkers);
+  $(cityId).addEventListener("change", () => { fillSelect($(areaId), areasOf($(cityId).value)); renderCategories(); renderWorkers(); });
+  $(areaId).addEventListener("change", () => { renderCategories(); renderWorkers(); });
 }
 $("areaSearch").addEventListener("input", (e) => {
   const q = e.target.value.trim().toLowerCase(); if (!q) return;
   const hit = state.areas.find((a) => a.area.toLowerCase().includes(q) || a.city.toLowerCase().includes(q));
-  if (hit) { $("citySelect").value = hit.city; fillSelect($("areaSelect"), areasOf(hit.city), hit.area); renderWorkers(); }
+  if (hit) { $("citySelect").value = hit.city; fillSelect($("areaSelect"), areasOf(hit.city), hit.area); renderCategories(); renderWorkers(); }
 });
 $("bookCategory").addEventListener("change", renderEstimate);
 $("bookBtn").addEventListener("click", () => openWhatsApp(bookingMessage()));
-$("complaintBtn").addEventListener("click", () => openWhatsApp("Assalam-o-Alaikum, UstadLink shikayat: mera kaam / booking ka masla ye hai — "));
+$("complaintBtn").addEventListener("click", () => openWhatsApp("Assalam-o-Alaikum, We Fix It shikayat: mera kaam / booking ka masla ye hai — "));
 $("saveSettings").addEventListener("click", () => {
   state.settings.wa = $("setWa").value.replace(/\D/g, "");
   state.settings.commission = Math.min(90, Math.max(0, Number($("setCommission").value) || 0));
@@ -272,14 +320,18 @@ $("saveSettings").addEventListener("click", () => {
 $("addWorkerBtn").addEventListener("click", () => {
   const name = $("wName").value.trim();
   if (!name) { toast("Banda ka naam likhein"); return; }
-  state.workers.push({
+  const worker = {
     id: "w-" + Date.now(), name, category: $("wCategory").value,
     city: $("wCity").value, area: $("wArea").value,
     rate: Number($("wRate").value) || catById($("wCategory").value).visit,
     verified: $("wVerified").checked, cnic: $("wCnic").checked, police: $("wPolice").checked,
     rating: 0, jobs: 0, demo: false,
-  });
-  saveState(); $("wName").value = ""; renderAdminWorkers(); renderWorkers(); toast("Banda add ho gaya");
+  };
+  state.workers.push(worker);
+  saveState(); $("wName").value = "";
+  $("workerMessage").value = workerShareMessage(worker);
+  renderAdminWorkers(); renderCategories(); renderWorkers();
+  toast("Banda add ho gaya — ab message Muse ko WhatsApp kar dein taake sab ko nazar aaye");
 });
 $("addAreaBtn").addEventListener("click", () => {
   const city = $("newCity").value.trim(), area = $("newArea").value.trim();
@@ -303,7 +355,31 @@ $("importFile").addEventListener("change", async (e) => {
   } catch { toast("File theek nahi hai"); }
 });
 
+function workerShareMessage(w) {
+  return [
+    "Assalam-o-Alaikum Muse, We Fix It shared list mein ye banda add kar dein:",
+    `Naam: ${w.name}`,
+    `Category: ${catById(w.category).en} (${w.category})`,
+    `Sheher/Ilaqa: ${w.city} — ${w.area}`,
+    `Visit rate: Rs ${w.rate}`,
+    `Verified: ${w.verified ? "haan" : "nahi"} · CNIC check: ${w.cnic ? "ho gaya" : "nahi"} · Police check: ${w.police ? "ho gaya" : "nahi"}`,
+    "JSON: " + JSON.stringify(w),
+  ].join("\n");
+}
+$("sendWorkerBtn").addEventListener("click", () => {
+  const text = $("workerMessage").value.trim();
+  if (!text) { toast("Pehle banda add karein, message tayyar ho jayega"); return; }
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+});
+$("copyWorkerBtn").addEventListener("click", async () => {
+  const text = $("workerMessage").value.trim();
+  if (!text) { toast("Pehle banda add karein"); return; }
+  try { await navigator.clipboard.writeText(text); toast("Message copy ho gaya"); }
+  catch { $("workerMessage").select(); document.execCommand("copy"); toast("Message copy ho gaya"); }
+});
+
 renderAll();
+loadSharedWorkers();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* Test hooks (node tests load pure data/logic only) */
