@@ -40,3 +40,5 @@ footer{text-align:center;color:var(--muted);padding:18px 14px 30px;font-size:14p
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#14201a;color:#fff;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:9}
 #toast.show{opacity:1;transform:translateX(-50%)}
 @media (max-width:380px){.hero h1{font-size:21px}.cat-grid{grid-template-columns:repeat(3,1fr)}}
+
+.cat-count{color:var(--brand);font-size:13px}.install-card{border-color:var(--brand)}textarea[readonly]{background:var(--chip)}
